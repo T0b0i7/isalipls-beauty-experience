@@ -3,12 +3,12 @@
 Application web d'essayage virtuel de gloss pour la maison **ISALIPLS**. Le parcours complet — accueil, selfie, collection, essayage, comparaison — fonctionne sans compte, sans serveur d'images et sans collecte de données : la photo et le rendu restent dans le navigateur.
 
 Le projet contient **deux surfaces distinctes** :
-- le **site public** existant (`/`, `/experience`, `/selfie`, `/catalog`, `/try-on`, `/comparison`), conservé tel quel ;
+- le **site public** (`/`, `/experience`, `/selfie`, `/catalog`, `/try-on`, `/comparison`), dont les routes et fonctionnalités sont conservées ; l'accueil reçoit la nouvelle direction artistique ;
 - la **vraie application mobile installable** (`/app`), avec son propre shell, ses modes cliente/vendeuse et son installation PWA.
 
 Réalisée avec Next.js (App Router), React, TypeScript, Tailwind CSS, MediaPipe Face Landmarker, Canvas 2D/WebGL et Three.js. Installable en PWA.
 
-L'accueil met en scène **les vrais flacons de la photographie officielle** : les quatre produits sont détourés, placés dans une scène 3D CSS, et leur capuchon se soulève au scroll ou au toucher pour laisser voir le col et le jus.
+L'accueil 2026 s'ouvre sur **l'image de campagne fournie** — une femme au maquillage glamour, les lèvres gloss, dans un univers de roses et de satin. La composition éditoriale place le texte à gauche et le visage à droite sur desktop ; sur mobile, l'image passe en pleine largeur et le texte dans un panneau nacré. Les quatre gloss officiels sont ensuite présentés en fiches éditoriales, puis mis en scène dans une **scène Three.js** construite à partir de leurs détourages réels.
 
 ![Accueil ISALIPLS](docs/screenshots/01-accueil.jpg)
 
@@ -34,7 +34,7 @@ L'application est une PWA mobile-first, séparée du site public, qui s'ouvre en
 - **Android / Chrome** : invite d'installation native (`beforeinstallprompt`), icône officielle ISALIPLS, ouverture en plein écran.
 - **iPhone / Safari** : dialogue avec les étapes « Partager → Sur l'écran d'accueil → Ajouter ».
 - Manifeste : `id` et `start_url` sur `/app`, `display: standalone`, `orientation: portrait`, icônes 192/512/maskable, raccourcis Selfie / Essayage / Catalogue.
-- Service worker `isalipls-v2-app` : pré-cache des écrans web et app, cache-first des images/polices/modèle, navigation hors ligne.
+- Service worker versionné (`isalipls-v4-gh-pages`) : pré-cache des écrans web et app, cache-first des images/polices/modèle, navigation hors ligne.
 
 ![Application ISALIPLS — accueil](docs/screenshots/07-app-accueil.jpg)
 
@@ -50,7 +50,7 @@ L'application est une PWA mobile-first, séparée du site public, qui s'ouvre en
 ## Fonctionnalités
 
 ### Les cinq écrans
-1. **Accueil** (`/`) — logos officiels ISA et ISALIPLS, slogan « I shine always », titre « Révèle ta beauté », collection photographiée, expérience 3D, palette, parcours en cinq écrans, bandeau confidentialité, installation PWA.
+1. **Accueil** (`/`) — image de campagne fournie, composition éditoriale, univers ISA / ISALIPLS, collection premium, scène 3D Three.js, palette, section d'essayage virtuel avec capture réelle de l'app, shorts produits, galerie beauté et appel à l'action final.
 2. **Selfie** (`/selfie`) — caméra frontale, cadre de cadrage, détection de présence du visage, capture, reprise, import galerie, validation.
 3. **Collection** (`/catalog`) — quatre gloss issus de la photographie officielle, douze teintes filtrables par famille, fiche de teinte et bouton « Essayer ».
 4. **Essayage** (`/try-on`) — détection des lèvres, rendu du gloss, sélecteur de douze teintes, intensité, comparaison maintenue « avant », affichage du contour détecté, réinitialisation, mode caméra direct.
@@ -65,12 +65,14 @@ L'application est une PWA mobile-first, séparée du site public, qui s'ouvre en
 - Le mode direct suit les lèvres image par image avec lissage temporel.
 - Aucune requête vers un domaine tiers (vérifié : seules les ressources locales sont chargées).
 - Contrastes et tailles de texte audités sur les six écrans, en mobile et en desktop : **0 texte sous 4,5:1**, **0 libellé sous 12 px**.
-- Scène produit 3D avec les vrais flacons : sélection, ouverture du capuchon au scroll ou au toucher, col et jus visibles.
+- Scène produit Three.js avec les vrais flacons : sélection, glisser/tourner, lumière studio et fallback statique.
+- Nouvelle composition : image de campagne exacte, collection éditoriale, section d'essayage avec capture réelle de l'app, galerie beauté et CTA final.
+- Header premium avec cinq entrées, bouton application distinct, compactage au scroll et menu mobile.
 - Révélations au scroll, transitions de page, barre de progression et états de survol/focus, avec repli `prefers-reduced-motion`.
 
 ## Lisibilité et contraste
 
-La direction artistique a été conservée, mais la hiérarchie de texte a été reconstruite pour rester lisible en extérieur ou en faible luminosité :
+La nouvelle direction artistique conserve la signature de la maison tout en reconstruisant la hiérarchie pour rester lisible en extérieur ou en faible luminosité :
 
 - échelle d'encre dédiée : `#3d1622` (titres), `#53303a` (texte courant), `#6b4550` (labels), `#7a5a2c` (or textuel) ;
 - plus aucune couleur de texte en dessous de 4,5:1 sur crème, rose poudré et rose clair ;
@@ -80,15 +82,24 @@ La direction artistique a été conservée, mais la hiérarchie de texte a été
 - bouton secondaire avec bordure bordeaux à 55 % et fond blanc ;
 - zones tactiles de 44 px minimum.
 
+## Direction artistique
+
+- **Palette 2026** : rose poudré `#F4C8D1`, rose champagne `#F8DDE1`, rose intense `#E98BAA`, bordeaux profond `#70243F`, rouge cerise `#A82042`, or champagne `#D6B16D`, blanc nacré `#FFF9FA`, noir doux `#292127`.
+- **Composition** : alternance de sections nacrées, rose poudré, bordeaux profond et photographies pleine largeur ; filets d'or, grands titres Cormorant, interface Jost.
+- **Hero** : l'image de campagne fournie est utilisée telle quelle, avec un voile dégradé nacré côté texte pour la lisibilité ; aucun visage ni logo n'est masqué par les boutons.
+- **Navigation** : Accueil, Nos gloss, Nos teintes, Essayage virtuel, Notre univers, bouton distinct « L'application » ; header qui se compacte au scroll ; menu mobile raffiné.
+- **Hiérarchie** : titres éditoriaux jusqu'à 5,6 rem, corps de texte 0,95–1 rem, micro-labels à 12 px minimum.
+- **Accessibilité** : contrastes ≥ 4,5:1 sur les surfaces claires et les surfaces bordeaux, zones tactiles ≥ 44 px, focus visibles, `prefers-reduced-motion` respecté.
+
 ## Scène produit 3D et motion design
 
-- **Aucun flacon recréé** : les quatre produits sont les pixels de la photographie officielle, détourés en deux calques transparents (corps + capuchon) et conservés à l'identique. La scène ne dessine pas un autre produit.
-- **Mise en scène 3D CSS** : profondeur (`translateZ`), rotation perspective, inclinaison au pointeur, ombres portées, halo et sol dégradé. Les flacons restent des images réelles, simplement placés dans l'espace.
-- **Ouverture au scroll ou au toucher** : le capuchon se soulève, pivote légèrement et découvre le col du flacon. Le col intérieur est une évocation graphique (le produit officiel n'a pas été photographié ouvert) ; le corps, le capuchon, le lettrage et les couleurs sont ceux de la photo.
-- **Sélection produit** : cliquer un flacon (ou une vignette) l'avance, l'agrandit et ouvre son capuchon ; le nom, la teinte et la finition se mettent à jour.
-- **Motion system** : `Reveal` par IntersectionObserver, transitions de page, barre de progression de lecture, micro-interactions (survol, pression, focus), respect de `prefers-reduced-motion`.
-- **Performance** : images optimisées par Next/Image, transforms GPU, animations CSS uniquement (pas de moteur 3D ni de service externe), fallback immédiat si les images ne sont pas disponibles.
-- L'effet « hyperframe » est donc obtenu **nativement** avec les photos du produit, sans dépendance à Icefill ou à un autre service 3D distant.
+- **Three.js réel** : les quatre gloss sont des plans texturés à partir des **détourages des photographies officielles**. Le packaging, les couleurs et le lettrage restent les pixels du produit ; la scène ajoute profondeur, ombres de contact, poussière d'or et lumière de studio.
+- **Interaction** : sélection par vignette, glisser à la souris ou au doigt pour faire tourner la scène, produit actif qui avance et s'agrandit, rotation douce en automatique.
+- **Tokens visuels** : fond bordeaux profond, halos cerise/or, sol sombre, raccord avec l'image de campagne.
+- **Performance** : `three` chargé en import dynamique, rendu limité au viewport, `devicePixelRatio` plafonné, pause hors écran, nettoyage complet des géométries, matériaux, textures et WebGL au démontage.
+- **Fallback** : si WebGL n'est pas disponible, les quatre détourages sont affichés en grille statique.
+- **Motion system** : entrée du hero en fondu/zoom, révélations au scroll, header qui se compacte, survols produits, transitions de teintes et micro-interactions ; repli `prefers-reduced-motion`.
+- **Images** : photographie de campagne, recadrages produits et captures de l'application servis par Next/Image ; les vidéos restent chargées à la demande.
 
 ## Shorts produits
 
@@ -101,6 +112,12 @@ Quatre films courts fournis par la maison sont intégrés dans une section compa
 La section est présente sur l'accueil du site et dans l'application (`/app`). Les vidéos sont encodées en H.264 pour le web (640×360, 960×540 pour la vidéo de Noël, ~2 Mo au total) avec posters. Lecture au toucher, une seule vidéo à la fois, son coupé par défaut, contrôles natifs pour le son. Les posters sont mis en cache par le service worker ; les vidéos restent chargées à la demande.
 
 ![Shorts produits](docs/screenshots/13-shorts-produits.jpg)
+
+![Galerie beauté](docs/screenshots/14-galerie-beaute.jpg)
+
+![Appel à l'action final](docs/screenshots/15-cta-final.jpg)
+
+![Palette ISALIPLS](docs/screenshots/16-palette.jpg)
 
 
 
@@ -123,6 +140,7 @@ Les ressources lourdes sont déjà présentes dans le dépôt :
 | Runtime WASM MediaPipe | `public/models/wasm/` | ~29 Mo |
 | Polices auto-hébergées | `public/fonts/` | ~600 Ko |
 | Logos et photographies | `public/branding/`, `public/products/` | ~3 Mo |
+| Image de campagne | `public/branding/hero-eclat.jpg` | 224 Ko (fournie, optimisée) |
 | Shorts produits | `public/videos/` | ~2 Mo (4 films + posters) |
 
 Régénération facultative :
@@ -179,7 +197,7 @@ src/
   components/
     app/                     AppShell, accueil, selfie, catalogue, essayage, comparaison
     branding/                Logos officiels, sceaux
-    home/                    Héro, poussière d'or, scène produit photo 3D
+    home/                    Hero éditorial, collection premium, scène Three.js, sections app/gamme
     camera/                  Écran selfie du site
     catalog/                 Cartes produits
     try-on/                  Studio du site
@@ -249,6 +267,7 @@ docs/screenshots/            Captures de référence
 - `npm run typecheck` : aucune erreur.
 - `npm run build` : build de production réussi, 16 routes générées (site + app).
 - Toutes les routes web et app répondent en 200 ; une URL inconnue renvoie bien 404.
+- Image de campagne : `hero-eclat.jpg` 1672×941 (224 Ko) chargée localement, sans ressource tierce.
 - Parcours web automatisé dans Chrome : import d'une photo → selfie validé → détection des lèvres → changement de teinte → contour → comparaison → réglage du curseur.
 - Parcours application automatisé (`/app`) : import d'une photo → validation → détection → teinte Rose Poudré → passage à Fuchsia → comparaison avant/après.
 - Capture caméra testée avec un flux vidéo de test Chrome : caméra active → déclencheur → photo capturée → validation → détection des lèvres sur `/app/try-on`.
@@ -258,8 +277,9 @@ docs/screenshots/            Captures de référence
 - PWA : service worker `activated`, aucune ressource tierce chargée (uniquement `127.0.0.1:3100`), application `/app` rechargée **hors ligne** avec succès.
 - Chrome DevTools `Page.getInstallabilityErrors` : **aucune erreur d'installabilité** ; manifeste `start_url: /app?source=pwa`, `display: standalone`.
 - Instructions iPhone/Safari vérifiées en émulation d'agent iPhone (texte Safari + Partager).
-- Audit de lisibilité automatisé (contraste effectif + taille de police) sur les six écrans du site, en 390×844 et 1440×1000 : 0 texte sous le seuil WCAG AA, 0 libellé sous 12 px.
-- Scène produit : détourage des vrais flacons, sélection, ouverture du capuchon au scroll/toucher (captures `01` / `06`).
+- Contrôles ciblés de taille et de contraste sur les nouvelles sections, en 390×844 et 1440×1000 : aucune étiquette sous 12 px, contrastes renforcés sur les surfaces bordeaux et rose ; l'audit automatisé précédent reste valable pour les pages inchangées.
+- Scène 3D : canvas WebGL actif, quatre gloss issus des détourages officiels, sélection par vignette vérifiée (`Gloss Glamour` / Fuchsia), rotation au glisser testée.
+- Navigation : ancres `#palette` et `#univers` vérifiées, menu mobile (7 liens) fonctionnel, aucun débordement horizontal à 390 px.
 - Shorts produits : section `#shorts` sur le site et dans l'application ; lecture au toucher testée (une seule vidéo à la fois, son coupé par défaut).
 
 ## Limites connues
@@ -269,11 +289,11 @@ docs/screenshots/            Captures de référence
 - Les photos HEIC non décodables par le navigateur sont refusées avec un message ; un JPEG/PNG fonctionne.
 - Le premier chargement du moteur de détection télécharge ~33 Mo (modèle + WASM) depuis l'application elle-même ; il est ensuite mis en cache. Le hors-ligne de l'essayage n'est complet qu'après ce premier chargement.
 - Le mode direct du site est plus gourmand ; l'application privilégie la photo, plus stable sur mobile.
-- La scène 3D utilise uniquement les **photos officielles détourées** ; le col visible à l'ouverture est une évocation graphique, car aucun visuel du produit ouvert n'est fourni.
-- La scène est en CSS 3D (images réelles) : aucun WebGL requis, elle fonctionne aussi sur les appareils modestes.
+- La scène 3D utilise uniquement les **photographies officielles détourées**, plaquées sur des plans texturés : ce n'est pas un modèle volumétrique du packaging. Les logos et couleurs sont ceux des photos.
+- La scène nécessite WebGL ; un fallback statique en grille affiche les quatre flacons si le contexte WebGL est indisponible.
 - Les douze teintes sont des **variantes numériques de démonstration** ; la collection physique compte quatre gloss. Les noms des gloss sont des noms de démonstration.
 - Aucune fonction boutique, panier, paiement ou compte n'est présente, conformément au périmètre.
 
 ## Crédits
 
-Direction artistique et assets fournis par ISALIPLS : logos officiels, photographie de la collection, maquette des cinq écrans et les quatre films courts. Les visuels produits du catalogue sont des recadrages de la photographie officielle. Les captures d'écran de `docs/screenshots/03` et `04` utilisent un visage issu de la maquette officielle, uniquement pour la validation visuelle.
+Direction artistique et assets fournis par ISALIPLS : logos officiels, photographie de la collection, **image de campagne Éclat rose glamour**, maquette des cinq écrans et les quatre films courts. Les visuels produits sont des recadrages/détourages de la photographie officielle. La section d'essayage utilise une capture réelle de l'application (`public/branding/app-essayage.jpg`). Les captures d'écran de `docs/screenshots/03` et `04` utilisent un visage issu de la maquette officielle, uniquement pour la validation visuelle.

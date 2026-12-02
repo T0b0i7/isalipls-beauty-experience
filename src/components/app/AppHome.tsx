@@ -326,10 +326,7 @@ export function AppHome() {
       <section id="shorts" className="mt-5 overflow-hidden rounded-[1.6rem] bg-wine-900 p-4">
         <div className="flex items-end justify-between gap-3">
           <div>
-            <p className="text-[0.72rem] uppercase tracking-[0.14em] text-gold-300">
-              Shorts produits
-            </p>
-            <h2 className="mt-1 font-display text-[1.8rem] leading-none text-powder-50">
+            <h2 className="font-display text-[1.8rem] leading-none text-powder-50">
               Les gloss en mouvement.
             </h2>
           </div>

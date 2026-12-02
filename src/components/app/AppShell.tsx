@@ -62,17 +62,18 @@ const TABS = [
 
 function isActive(pathname: string | null, href: string) {
   if (!pathname) return false;
-  if (href === "/app") return pathname === "/app";
-  return pathname === href || pathname.startsWith(`${href}/`);
+  const path = pathname.replace(/\/+$/, "") || "/";
+  if (href === "/app") return path === "/app";
+  return path === href || path.startsWith(`${href}/`);
 }
 
 export function AppShell({ children }: { children: ReactNode }) {
   const pathname = usePathname();
   const router = useRouter();
-  const title = (pathname && TITLES[pathname]) || "ISALIPLS";
-  const isHome = pathname === "/app";
-  const isImmersive =
-    pathname === "/app/selfie" || pathname === "/app/try-on";
+  const path = (pathname ?? "/").replace(/\/+$/, "") || "/";
+  const title = TITLES[path] || "ISALIPLS";
+  const isHome = path === "/app";
+  const isImmersive = path === "/app/selfie" || path === "/app/try-on";
 
   return (
     <div className="min-h-[100svh] bg-cream text-ink">

@@ -4,7 +4,7 @@ export function ProductShortsSection() {
   return (
     <section
       id="shorts"
-      className="relative overflow-hidden border-y border-gold-400/25 bg-wine-900 py-14 text-powder-50 md:py-16"
+      className="relative scroll-mt-24 overflow-hidden border-y border-gold-400/25 bg-wine-900 py-14 text-powder-50 md:py-16"
     >
       <div
         aria-hidden
@@ -13,10 +13,7 @@ export function ProductShortsSection() {
       <div className="shell relative">
         <div data-reveal="fade" className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
           <div>
-            <p className="text-[0.74rem] uppercase tracking-[0.16em] text-gold-300">
-              Shorts produits
-            </p>
-            <h2 className="mt-2 font-display text-[2.2rem] leading-none md:text-4xl">
+            <h2 className="font-display text-[2.2rem] leading-none md:text-4xl">
               Les gloss en mouvement.
             </h2>
             <p className="mt-2 max-w-md text-[0.9rem] leading-relaxed text-powder-100/80">

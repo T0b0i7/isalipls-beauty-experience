@@ -5,7 +5,7 @@ type Variant = "primary" | "outline" | "ghost" | "gold" | "onDark";
 type Size = "sm" | "md" | "lg";
 
 const BASE =
-  "group relative inline-flex select-none items-center justify-center gap-2 rounded-full text-center font-sans font-medium transition-[background-color,color,border-color,box-shadow,transform] duration-200 ease-out active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50";
+  "group relative inline-flex select-none items-center justify-center gap-2 whitespace-nowrap rounded-full text-center font-sans font-medium transition-[background-color,color,border-color,box-shadow,transform] duration-200 ease-out active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50";
 
 const VARIANTS: Record<Variant, string> = {
   primary:

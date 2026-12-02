@@ -31,6 +31,15 @@
   --color-ink-soft: #53303a;
   --color-ink-muted: #6b4550;
   --color-gold-ink: #7a5a2c;
+  /* 2026 art direction */
+  --color-nacre: #fff9fa;
+  --color-poudre: #f4c8d1;
+  --color-champagne-rose: #f8dde1;
+  --color-rose-vif: #e98baa;
+  --color-bordeaux: #70243f;
+  --color-cerise: #a82042;
+  --color-or: #d6b16d;
+  --color-noir-doux: #292127;
 
   /* Slightly larger type scale for outdoor / mobile legibility. */
   --text-xs: 0.84rem;
@@ -50,6 +59,35 @@
   --animate-rise: rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
   --animate-shimmer: shimmer 7s linear infinite;
   --animate-pulse-soft: pulse-soft 2.6s ease-in-out infinite;
+}
+
+@keyframes hero-zoom {
+  from {
+    transform: scale(1.055);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+@keyframes hero-fade {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 22px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes gold-line {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
 }
 
 @keyframes float {
@@ -296,6 +334,48 @@
 
 [data-reveal="fade"] {
   transform: none;
+}
+
+/* Hero editorial entrance */
+.hero-media {
+  animation: hero-zoom 1.8s var(--ease-out-expo) both;
+  transform-origin: 62% 40%;
+}
+
+.hero-copy > * {
+  animation: hero-fade 0.85s var(--ease-out-expo) both;
+}
+
+.hero-copy > :nth-child(1) {
+  animation-delay: 0.08s;
+}
+.hero-copy > :nth-child(2) {
+  animation-delay: 0.16s;
+}
+.hero-copy > :nth-child(3) {
+  animation-delay: 0.24s;
+}
+.hero-copy > :nth-child(4) {
+  animation-delay: 0.32s;
+}
+.hero-copy > :nth-child(5) {
+  animation-delay: 0.4s;
+}
+.hero-copy > :nth-child(6) {
+  animation-delay: 0.48s;
+}
+
+.hero-rule {
+  transform-origin: left center;
+  animation: gold-line 1s var(--ease-out-expo) 0.35s both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-media,
+  .hero-copy > *,
+  .hero-rule {
+    animation: none !important;
+  }
 }
 
 .page-enter {

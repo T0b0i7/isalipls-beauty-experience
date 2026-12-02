@@ -94,7 +94,7 @@ export function ProductShorts({ compact = false }: ProductShortsProps) {
               <h3 className="font-display text-[1.15rem] leading-none text-powder-50">
                 {short.title}
               </h3>
-              <span className="text-[0.72rem] uppercase tracking-[0.08em] text-powder-100/65">
+              <span className="text-[0.72rem] uppercase tracking-[0.08em] text-powder-100/80">
                 8 s
               </span>
             </div>
