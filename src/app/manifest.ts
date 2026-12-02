@@ -1,4 +1,7 @@
 import type { MetadataRoute } from "next";
+import { withBasePath } from "@/lib/site";
+
+export const dynamic = "force-static";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
@@ -6,9 +9,9 @@ export default function manifest(): MetadataRoute.Manifest {
     short_name: "ISALIPLS",
     description:
       "L'application ISALIPLS : selfie, détection des lèvres et essayage des gloss directement sur votre visage. 100 % local, sans compte.",
-    id: "/app",
-    start_url: "/app?source=pwa",
-    scope: "/",
+    id: withBasePath("/app"),
+    start_url: withBasePath("/app?source=pwa"),
+    scope: withBasePath("/"),
     display: "standalone",
     orientation: "portrait",
     background_color: "#fff8f6",
@@ -18,19 +21,19 @@ export default function manifest(): MetadataRoute.Manifest {
     categories: ["beauty", "lifestyle", "shopping"],
     icons: [
       {
-        src: "/icons/icon-192.png",
+        src: withBasePath("/icons/icon-192.png"),
         sizes: "192x192",
         type: "image/png",
         purpose: "any",
       },
       {
-        src: "/icons/icon-512.png",
+        src: withBasePath("/icons/icon-512.png"),
         sizes: "512x512",
         type: "image/png",
         purpose: "any",
       },
       {
-        src: "/icons/icon-maskable-512.png",
+        src: withBasePath("/icons/icon-maskable-512.png"),
         sizes: "512x512",
         type: "image/png",
         purpose: "maskable",
@@ -40,19 +43,19 @@ export default function manifest(): MetadataRoute.Manifest {
       {
         name: "Essayer mes gloss",
         short_name: "Essayage",
-        url: "/app/try-on",
+        url: withBasePath("/app/try-on"),
         description: "Ouvrir l'essayage virtuel",
       },
       {
         name: "Prendre un selfie",
         short_name: "Selfie",
-        url: "/app/selfie?mode=camera&next=/app/try-on",
+        url: withBasePath("/app/selfie?mode=camera&next=/app/try-on"),
         description: "Ouvrir la caméra frontale",
       },
       {
         name: "Catalogue des gloss",
         short_name: "Gloss",
-        url: "/app/catalog",
+        url: withBasePath("/app/catalog"),
         description: "Découvrir les quatre gloss",
       },
     ],

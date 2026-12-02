@@ -1,35 +1,20 @@
 import type { NextConfig } from "next";
 
+/**
+ * GitHub Pages serves this project from the repository subpath.
+ * Keeping the same basePath in development avoids broken absolute asset
+ * references (fonts, service worker, MediaPipe model).
+ */
+const basePath = "/isalipls-beauty-experience";
+
 const nextConfig: NextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
+  output: "export",
+  trailingSlash: true,
+  basePath,
   images: {
-    formats: ["image/avif", "image/webp"],
-  },
-  async headers() {
-    return [
-      {
-        // The MediaPipe model + WASM runtime are static, immutable assets.
-        source: "/models/:path*",
-        headers: [
-          { key: "Cache-Control", value: "public, max-age=31536000, immutable" },
-        ],
-      },
-      {
-        source: "/fonts/:path*",
-        headers: [
-          { key: "Cache-Control", value: "public, max-age=31536000, immutable" },
-        ],
-      },
-      {
-        // The service worker must always be revalidated.
-        source: "/sw.js",
-        headers: [
-          { key: "Cache-Control", value: "no-cache, no-store, must-revalidate" },
-          { key: "Service-Worker-Allowed", value: "/" },
-        ],
-      },
-    ];
+    unoptimized: true,
   },
 };
 

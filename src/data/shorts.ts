@@ -1,3 +1,5 @@
+import { withBasePath } from "@/lib/site";
+
 export interface ProductShort {
   id: string;
   title: string;
@@ -14,31 +16,31 @@ export const PRODUCT_SHORTS: ProductShort[] = [
     title: "Noël ISALIPLS",
     kicker: "La collection sous les lumières",
     tag: "Édition",
-    src: "/videos/shorts-christmas.mp4",
-    poster: "/videos/shorts-christmas.jpg",
+    src: withBasePath("/videos/shorts-christmas.mp4"),
+    poster: withBasePath("/videos/shorts-christmas.jpg"),
   },
   {
     id: "geste-1",
     title: "Le geste",
     kicker: "Quatre flacons, une lumière",
     tag: "Produit",
-    src: "/videos/shorts-geste-1.mp4",
-    poster: "/videos/shorts-geste-1.jpg",
+    src: withBasePath("/videos/shorts-geste-1.mp4"),
+    poster: withBasePath("/videos/shorts-geste-1.jpg"),
   },
   {
     id: "geste-2",
     title: "La texture",
     kicker: "La brillance en mouvement",
     tag: "Produit",
-    src: "/videos/shorts-geste-2.mp4",
-    poster: "/videos/shorts-geste-2.jpg",
+    src: withBasePath("/videos/shorts-geste-2.mp4"),
+    poster: withBasePath("/videos/shorts-geste-2.jpg"),
   },
   {
     id: "macro",
     title: "La matière",
     kicker: "Le détail des tubes",
     tag: "Macro",
-    src: "/videos/shorts-macro.mp4",
-    poster: "/videos/shorts-macro.jpg",
+    src: withBasePath("/videos/shorts-macro.mp4"),
+    poster: withBasePath("/videos/shorts-macro.jpg"),
   },
 ];

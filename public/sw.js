@@ -5,24 +5,29 @@
  * It NEVER caches or intercepts user photos: selfies are data URLs held in
  * sessionStorage by the page, and no upload request is ever made.
  */
-const VERSION = "isalipls-v3-shorts";
+const VERSION = "isalipls-v4-gh-pages";
 const SHELL_CACHE = `${VERSION}-shell`;
 const ASSET_CACHE = `${VERSION}-assets`;
 const MODEL_CACHE = `${VERSION}-models`;
 
+// The worker is served from the repository subpath on GitHub Pages.
+const BASE_PATH = self.location.pathname.replace(/\/sw\.js$/, "");
+const withBase = (path) =>
+  `${BASE_PATH}${path === "/" ? "/" : path.startsWith("/") ? path : `/${path}`}`;
+
 const PRECACHE = [
   "/",
-  "/experience",
-  "/selfie",
-  "/catalog",
-  "/try-on",
-  "/comparison",
-  "/app",
-  "/app/selfie",
-  "/app/catalog",
-  "/app/try-on",
-  "/app/comparison",
-  "/offline",
+  "/experience/",
+  "/selfie/",
+  "/catalog/",
+  "/try-on/",
+  "/comparison/",
+  "/app/",
+  "/app/selfie/",
+  "/app/catalog/",
+  "/app/try-on/",
+  "/app/comparison/",
+  "/offline/",
   "/manifest.webmanifest",
   "/icons/icon-192.png",
   "/icons/icon-512.png",
@@ -31,7 +36,7 @@ const PRECACHE = [
   "/branding/isalipls-logo.jpg",
   "/branding/isa-logo.jpg",
   "/products/collection.jpg",
-];
+].map(withBase);
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
@@ -59,15 +64,23 @@ self.addEventListener("activate", (event) => {
   );
 });
 
+function localPath(pathname) {
+  if (!BASE_PATH) return pathname;
+  if (pathname === BASE_PATH) return "/";
+  if (pathname.startsWith(`${BASE_PATH}/`)) {
+    return pathname.slice(BASE_PATH.length) || "/";
+  }
+  return pathname;
+}
+
 function isStaticAsset(url) {
+  const pathname = localPath(url.pathname);
   return (
-    url.pathname.startsWith("/_next/static/") ||
-    url.pathname.startsWith("/fonts/") ||
-    url.pathname.startsWith("/icons/") ||
-    url.pathname.startsWith("/branding/") ||
-    url.pathname.startsWith("/products/") ||
-    (url.pathname.startsWith("/videos/") && url.pathname.endsWith(".jpg")) ||
-    url.pathname.startsWith("/_next/image")
+    pathname.startsWith("/_next/static/") ||
+    pathname.startsWith("/icons/") ||
+    pathname.startsWith("/branding/") ||
+    pathname.startsWith("/products/") ||
+    (pathname.startsWith("/videos/") && pathname.endsWith(".jpg"))
   );
 }
 
@@ -83,7 +96,7 @@ self.addEventListener("fetch", (event) => {
   if (url.protocol !== "http:" && url.protocol !== "https:") return;
 
   // Local AI model + WASM: cache-first once downloaded.
-  if (url.pathname.startsWith("/models/")) {
+  if (localPath(url.pathname).startsWith("/models/")) {
     event.respondWith(
       caches.open(MODEL_CACHE).then(async (cache) => {
         const cached = await cache.match(request);
@@ -119,7 +132,8 @@ self.addEventListener("fetch", (event) => {
           return response;
         } catch {
           const cached =
-            (await caches.match(request)) || (await caches.match("/offline"));
+            (await caches.match(request)) ||
+            (await caches.match(withBase("/offline/")));
           return (
             cached ||
             new Response("Hors ligne", {

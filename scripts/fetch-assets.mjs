@@ -54,7 +54,7 @@ async function fetchFonts() {
   font-style: ${f.style};
   font-weight: ${f.weight};
   font-display: swap;
-  src: url("/fonts/${f.file}") format("woff2");
+  src: url("/isalipls-beauty-experience/fonts/${f.file}") format("woff2");
 }`,
     )
     .join("\n\n");

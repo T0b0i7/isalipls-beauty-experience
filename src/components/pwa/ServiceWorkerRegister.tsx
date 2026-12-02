@@ -1,5 +1,6 @@
 "use client";
 
+import { withBasePath } from "@/lib/site";
 import { useEffect } from "react";
 
 /** Registers the service worker (production only) for offline shell caching. */
@@ -8,7 +9,7 @@ export function ServiceWorkerRegister() {
     if (process.env.NODE_ENV !== "production") return;
     if (!("serviceWorker" in navigator)) return;
     const register = () => {
-      navigator.serviceWorker.register("/sw.js").catch(() => {
+      navigator.serviceWorker.register(withBasePath("/sw.js")).catch(() => {
         /* installation is optional */
       });
     };

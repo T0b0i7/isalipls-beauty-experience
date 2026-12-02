@@ -13,8 +13,10 @@ let loader: Promise<FaceLandmarker> | null = null;
 let instance: FaceLandmarker | null = null;
 let runningMode: "IMAGE" | "VIDEO" = "IMAGE";
 
-export const MODEL_URL = "/models/face_landmarker.task";
-export const WASM_PATH = "/models/wasm";
+import { withBasePath } from "@/lib/site";
+
+export const MODEL_URL = withBasePath("/models/face_landmarker.task");
+export const WASM_PATH = withBasePath("/models/wasm");
 
 async function createLandmarker(delegate: "GPU" | "CPU"): Promise<FaceLandmarker> {
   const vision = await import("@mediapipe/tasks-vision");
