@@ -11,7 +11,7 @@ const basePath = isGitHubPages ? "/isalipls-beauty-experience" : "";
 const nextConfig: NextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
-  output: "export",
+  output: isGitHubPages ? "export" : undefined,
   trailingSlash: true,
   basePath,
   images: {
