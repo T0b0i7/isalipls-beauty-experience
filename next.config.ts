@@ -1,11 +1,12 @@
 import type { NextConfig } from "next";
 
 /**
- * GitHub Pages serves this project from the repository subpath.
- * Keeping the same basePath in development avoids broken absolute asset
- * references (fonts, service worker, MediaPipe model).
+ * GitHub Pages serves the repository from a subpath. Vercel and local
+ * development serve from the root. Set NEXT_PUBLIC_DEPLOY_TARGET=github-pages
+ * only in the Pages workflow.
  */
-const basePath = "/isalipls-beauty-experience";
+const isGitHubPages = process.env.NEXT_PUBLIC_DEPLOY_TARGET === "github-pages";
+const basePath = isGitHubPages ? "/isalipls-beauty-experience" : "";
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,

@@ -43,7 +43,7 @@ async function fetchFonts() {
     // Latin + latin-ext only (the UI is French).
     if (range && !range.includes("U+0000-00FF") && !range.includes("U+0100-02BA")) continue;
     const slug = `${family.toLowerCase().replace(/\s+/g, "-")}-${weight}-${style}-${faces.length}.woff2`;
-    await download(url, `public/fonts/${slug}`);
+    await download(url, `src/fonts/${slug}`);
     faces.push({ family, style, weight, file: slug });
   }
 
@@ -54,7 +54,7 @@ async function fetchFonts() {
   font-style: ${f.style};
   font-weight: ${f.weight};
   font-display: swap;
-  src: url("/isalipls-beauty-experience/fonts/${f.file}") format("woff2");
+  src: url("../fonts/${f.file}") format("woff2");
 }`,
     )
     .join("\n\n");
