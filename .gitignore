@@ -1,0 +1,33 @@
+# dependencies
+node_modules/
+.pnpm-store/
+.npm-cache/
+
+# next.js
+.next/
+out/
+build/
+next-env.d.ts
+
+# production
+dist/
+
+# local env
+.env*.local
+
+# misc
+.DS_Store
+*.pem
+npm-debug.log*
+pnpm-debug.log*
+*.log
+.vercel
+
+# typescript
+*.tsbuildinfo
+
+# local QA artifacts
+.shots/
+.chrome-cdp*/
+.chrome-profile/
+vendor/

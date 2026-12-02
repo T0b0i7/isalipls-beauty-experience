@@ -1,0 +1,35 @@
+{
+  "name": "isalipls-beauty-experience",
+  "version": "1.0.0",
+  "private": true,
+  "description": "ISALIPLS Beauty Experience — essayage virtuel de gloss, 100 % local.",
+  "engines": {
+    "node": ">=20.9.0"
+  },
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "tsc --noEmit",
+    "models": "node scripts/fetch-assets.mjs",
+    "assets": "python scripts/prepare-assets.py"
+  },
+  "dependencies": {
+    "@mediapipe/tasks-vision": "1.2.3",
+    "next": "16.2.2",
+    "react": "19.2.8",
+    "react-dom": "19.2.8",
+    "sharp": "0.35.6",
+    "three": "0.184.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "4.2.3",
+    "@types/node": "22.20.1",
+    "@types/react": "19.2.18",
+    "@types/react-dom": "19.2.4",
+    "@types/three": "0.182.0",
+    "postcss": "8.5.34",
+    "tailwindcss": "4.2.3",
+    "typescript": "5.9.3"
+  }
+}
