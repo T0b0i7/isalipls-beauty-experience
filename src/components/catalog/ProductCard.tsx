@@ -14,6 +14,7 @@ export function ProductCard({ product, priority = false }: ProductCardProps) {
   return (
     <article
       id={product.id}
+      data-reveal="up"
       className="group relative flex scroll-mt-24 flex-col overflow-hidden rounded-[1.75rem] border border-gold-400/30 bg-white/55 shadow-card backdrop-blur-sm transition-colors duration-500 hover:border-gold-400/60"
     >
       <Link

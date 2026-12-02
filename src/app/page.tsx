@@ -12,6 +12,7 @@ import { SHADES } from "@/data/shades";
 import { SHADE_FAMILIES } from "@/types/shade";
 import Image from "next/image";
 import Link from "next/link";
+import type { CSSProperties } from "react";
 
 const PROMISES = [
   "Sans inscription",
@@ -160,7 +161,10 @@ export default function HomePage() {
       {/* ————— DEUX SIGNATURES ————— */}
       <section className="border-y border-gold-400/25 bg-porcelain">
         <div className="shell grid gap-6 py-10 md:grid-cols-2 md:py-12">
-          <div className="flex items-center gap-5 rounded-[1.75rem] border border-gold-400/25 bg-white/60 p-5">
+          <div
+            data-reveal="left"
+            className="flex items-center gap-5 rounded-[1.75rem] border border-gold-400/25 bg-white/60 p-5"
+          >
             <BrandSeal
               variant="isa"
               className="h-20 w-20 shrink-0"
@@ -177,7 +181,11 @@ export default function HomePage() {
               </p>
             </div>
           </div>
-          <div className="flex items-center gap-5 rounded-[1.75rem] border border-gold-400/25 bg-white/60 p-5">
+          <div
+            data-reveal="right"
+            className="flex items-center gap-5 rounded-[1.75rem] border border-gold-400/25 bg-white/60 p-5"
+            style={{ "--reveal-delay": "90ms" } as CSSProperties}
+          >
             <BrandSeal
               variant="isalipls"
               className="h-20 w-20 shrink-0"
@@ -202,7 +210,7 @@ export default function HomePage() {
       {/* ————— RITUEL ————— */}
       <section className="relative overflow-hidden bg-cream py-16 md:py-24">
         <div className="shell">
-          <div className="mx-auto max-w-2xl text-center">
+          <div data-reveal="fade" className="mx-auto max-w-2xl text-center">
             <p className="eyebrow">Le rituel</p>
             <h2 className="mt-3 font-display text-4xl leading-tight text-wine-900 md:text-5xl">
               Trois gestes, votre teinte.
@@ -216,9 +224,11 @@ export default function HomePage() {
           </div>
 
           <ol className="mt-12 grid gap-5 md:grid-cols-3">
-            {RITUAL.map((step) => (
+            {RITUAL.map((step, index) => (
               <li
                 key={step.number}
+                data-reveal="up"
+                style={{ "--reveal-delay": `${index * 90}ms` } as CSSProperties}
                 className="group relative overflow-hidden rounded-[1.75rem] border border-gold-400/25 bg-white/60 p-6 transition-colors hover:border-gold-400/50"
               >
                 <div className="flex items-start justify-between">
@@ -268,7 +278,10 @@ export default function HomePage() {
           className="absolute -left-20 top-10 h-64 w-64 rounded-full bg-powder-300/40 blur-3xl"
         />
         <div className="shell relative">
-          <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+          <div
+            data-reveal="left"
+            className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between"
+          >
             <div>
               <p className="eyebrow">La collection</p>
               <h2 className="mt-3 font-display text-4xl leading-tight text-wine-900 md:text-5xl">
@@ -305,7 +318,7 @@ export default function HomePage() {
       {/* ————— PALETTE ————— */}
       <section className="relative overflow-hidden bg-cream py-16 md:py-24">
         <div className="shell grid gap-12 md:grid-cols-[0.85fr_1.15fr] md:items-center">
-          <div>
+          <div data-reveal="left">
             <p className="eyebrow">La palette</p>
             <h2 className="mt-3 font-display text-4xl leading-tight text-wine-900 md:text-5xl">
               Du rose au rouge, douze nuances à l&apos;essai.
@@ -332,10 +345,12 @@ export default function HomePage() {
 
           <Reveal variant="scale" className="relative" delay={100}>
             <div className="grid grid-cols-4 gap-3 sm:gap-4">
-              {SHADES.map((shade) => (
+              {SHADES.map((shade, index) => (
                 <Link
                   key={shade.id}
                   href={`/catalog?teinte=${shade.id}`}
+                  data-reveal="up"
+                  style={{ "--reveal-delay": `${index * 35}ms` } as CSSProperties}
                   className="group relative flex flex-col items-center gap-2 rounded-2xl border border-transparent p-2 transition-colors hover:border-gold-400/40 hover:bg-white/50"
                 >
                   <span
@@ -361,7 +376,7 @@ export default function HomePage() {
       {/* ————— CINQ ÉCRANS ————— */}
       <section className="border-y border-gold-400/25 bg-porcelain py-16 md:py-24">
         <div className="shell">
-          <div className="mx-auto max-w-2xl text-center">
+          <div data-reveal="fade" className="mx-auto max-w-2xl text-center">
             <p className="eyebrow">Le parcours</p>
             <h2 className="mt-3 font-display text-4xl leading-tight text-wine-900 md:text-5xl">
               Cinq écrans, une expérience.
@@ -404,7 +419,7 @@ export default function HomePage() {
           className="absolute -left-20 bottom-0 h-72 w-72 rounded-full bg-gold-500/10 blur-3xl"
         />
         <div className="shell relative">
-          <div className="mx-auto max-w-2xl text-center">
+          <div data-reveal="fade" className="mx-auto max-w-2xl text-center">
             <p className="text-[0.82rem] uppercase tracking-[0.36em] text-gold-300">
               Confidentialité
             </p>
@@ -432,9 +447,11 @@ export default function HomePage() {
                 title: "Aucun pistage",
                 text: "Pas d'analytics, pas de cookie publicitaire, pas de revente.",
               },
-            ].map((item) => (
+            ].map((item, index) => (
               <div
                 key={item.title}
+                data-reveal="up"
+                style={{ "--reveal-delay": `${index * 80}ms` } as CSSProperties}
                 className="rounded-[1.5rem] border border-powder-100/15 bg-white/5 p-5 backdrop-blur-sm"
               >
                 <dt className="font-display text-xl text-powder-50">

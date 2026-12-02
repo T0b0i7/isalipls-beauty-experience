@@ -31,3 +31,6 @@ pnpm-debug.log*
 .chrome-cdp*/
 .chrome-profile/
 vendor/
+
+.vercel
+.env*

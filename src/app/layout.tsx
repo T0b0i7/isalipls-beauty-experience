@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import { ExperienceProvider } from "@/components/providers/ExperienceProvider";
 import { SiteChrome } from "@/components/layout/SiteChrome";
+import { MotionProvider } from "@/components/motion/MotionProvider";
 import { ServiceWorkerRegister } from "@/components/pwa/ServiceWorkerRegister";
 import { SITE_URL } from "@/lib/site";
 
@@ -92,7 +93,7 @@ export default function RootLayout({
     <html lang="fr">
       <body className="min-h-dvh bg-cream text-wine-900">
         <noscript>
-          <style>{`.reveal{opacity:1!important;transform:none!important}`}</style>
+          <style>{`[data-reveal]{opacity:1!important;transform:none!important}`}</style>
         </noscript>
         <ExperienceProvider>
           <a
@@ -101,6 +102,7 @@ export default function RootLayout({
           >
             Aller au contenu
           </a>
+          <MotionProvider />
           <ServiceWorkerRegister />
           <SiteChrome>{children}</SiteChrome>
         </ExperienceProvider>

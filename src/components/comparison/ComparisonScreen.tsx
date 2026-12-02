@@ -12,6 +12,7 @@ import { loadImage } from "@/lib/canvas/image";
 import type { LipGeometry } from "@/types/face";
 import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
+import type { CSSProperties } from "react";
 
 export function ComparisonScreen() {
   const router = useRouter();
@@ -139,7 +140,7 @@ export function ComparisonScreen() {
       <div className="shell relative py-6 md:py-10">
         <StepTrail current={4} />
 
-        <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+        <div data-reveal="fade" className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
           <div>
             <p className="eyebrow">Étape 05 · La comparaison</p>
             <h1 className="mt-1.5 font-display text-3xl leading-tight text-wine-900 md:text-5xl">
@@ -159,6 +160,7 @@ export function ComparisonScreen() {
         <div className="mt-6 grid gap-6 lg:grid-cols-[minmax(0,1fr)_21rem] lg:items-start">
           <div>
             <div
+              data-reveal="scale"
               className="relative mx-auto w-full max-w-2xl overflow-hidden rounded-[2rem] border border-gold-400/30 bg-wine-900 shadow-soft"
               style={{ aspectRatio: ratio, maxHeight: "72dvh" }}
             >

@@ -6,6 +6,7 @@ import { GoldRule } from "@/components/ui/Ornament";
 import { StepTrail } from "@/components/ui/StepTrail";
 import Image from "next/image";
 import Link from "next/link";
+import type { CSSProperties } from "react";
 
 const OPTIONS = [
   {
@@ -46,7 +47,7 @@ export function ExperienceGateway() {
         className="absolute inset-0 bg-[radial-gradient(120%_100%_at_50%_0%,#fff9f8_0%,#fdeef0_45%,#f9dde2_100%)]"
       />
       <div className="shell relative py-10 md:py-16">
-        <div className="text-center">
+        <div data-reveal="fade" className="text-center">
           <StepTrail current={1} />
           <p className="eyebrow mt-8">Le rituel</p>
           <h1 className="mx-auto mt-3 max-w-2xl font-display text-4xl leading-tight text-wine-900 md:text-6xl">
@@ -97,10 +98,12 @@ export function ExperienceGateway() {
         ) : null}
 
         <div className="mx-auto mt-12 grid max-w-4xl gap-5 md:grid-cols-2">
-          {OPTIONS.map((option) => (
+          {OPTIONS.map((option, index) => (
             <Link
               key={option.href}
               href={option.href}
+              data-reveal="up"
+              style={{ "--reveal-delay": `${index * 100}ms` } as CSSProperties}
               className="group relative overflow-hidden rounded-[2rem] border border-gold-400/30 bg-white/60 p-6 transition-all duration-500 hover:-translate-y-1 hover:border-gold-400/60 hover:shadow-soft sm:p-8"
             >
               <div
@@ -140,7 +143,7 @@ export function ExperienceGateway() {
           ))}
         </div>
 
-        <div className="mx-auto mt-10 max-w-3xl rounded-[1.75rem] border border-gold-400/25 bg-white/50 p-5 text-center">
+        <div data-reveal="fade" className="mx-auto mt-10 max-w-3xl rounded-[1.75rem] border border-gold-400/25 bg-white/50 p-5 text-center">
           <p className="text-[0.78rem] uppercase tracking-[0.28em] text-ink-muted">
             Confidentialité
           </p>

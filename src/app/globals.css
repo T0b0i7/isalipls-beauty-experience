@@ -266,24 +266,36 @@
 
 /* ——— Motion system ——————————————————————————————— */
 
-.reveal {
+[data-reveal] {
   opacity: 0;
   transform: translate3d(0, 28px, 0);
   transition:
-    opacity 0.8s var(--ease-out-expo),
+    opacity 0.75s var(--ease-out-expo),
     transform 0.9s var(--ease-out-expo);
   transition-delay: var(--reveal-delay, 0ms);
   will-change: opacity, transform;
 }
 
-.reveal[data-visible="true"] {
+[data-reveal][data-visible="true"] {
   opacity: 1;
   transform: translate3d(0, 0, 0);
   will-change: auto;
 }
 
-.reveal-scale {
+[data-reveal="scale"] {
   transform: translate3d(0, 20px, 0) scale(0.975);
+}
+
+[data-reveal="left"] {
+  transform: translate3d(-28px, 0, 0);
+}
+
+[data-reveal="right"] {
+  transform: translate3d(28px, 0, 0);
+}
+
+[data-reveal="fade"] {
+  transform: none;
 }
 
 .page-enter {

@@ -15,6 +15,7 @@ import {
   type ShadeFamily,
 } from "@/types/shade";
 import Image from "next/image";
+import type { CSSProperties } from "react";
 import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
 
@@ -59,7 +60,7 @@ export function CatalogScreen() {
       <div className="shell relative py-8 md:py-12">
         <StepTrail current={2} />
 
-        <header className="mt-8 max-w-3xl">
+        <header data-reveal="left" className="mt-8 max-w-3xl">
           <p className="eyebrow">Étape 03 · La collection</p>
           <h1 className="mt-2 font-display text-4xl leading-tight text-wine-900 md:text-6xl">
             Les gloss ISALIPLS
@@ -86,7 +87,7 @@ export function CatalogScreen() {
 
         {/* ——— Collection physique ——— */}
         <div className="mt-10">
-          <div className="flex flex-wrap items-end justify-between gap-3">
+          <div data-reveal="fade" className="flex flex-wrap items-end justify-between gap-3">
             <div>
               <p className="text-[0.78rem] uppercase tracking-[0.3em] text-gold-ink">
                 La collection
@@ -103,21 +104,26 @@ export function CatalogScreen() {
 
           <div className="mt-6 grid grid-cols-2 gap-4 lg:grid-cols-4 lg:gap-5">
             {PRODUCTS.map((product, index) => (
-              <ProductTryCard
+              <div
                 key={product.id}
-                product={product}
-                shades={SHADES.filter((item) =>
-                  product.swatchIds.includes(item.id),
-                )}
-                priority={index < 2}
-                onTry={tryShade}
-              />
+                data-reveal="up"
+                style={{ "--reveal-delay": `${index * 70}ms` } as CSSProperties}
+              >
+                <ProductTryCard
+                  product={product}
+                  shades={SHADES.filter((item) =>
+                    product.swatchIds.includes(item.id),
+                  )}
+                  priority={index < 2}
+                  onTry={tryShade}
+                />
+              </div>
             ))}
           </div>
         </div>
 
         {/* ——— Photographie officielle ——— */}
-        <div className="mt-12 overflow-hidden rounded-[2rem] border border-gold-400/30 bg-white/50 p-2 sm:p-3">
+        <div data-reveal="scale" className="mt-12 overflow-hidden rounded-[2rem] border border-gold-400/30 bg-white/50 p-2 sm:p-3">
           <div className="grid gap-4 md:grid-cols-[1.35fr_1fr] md:items-center">
             <div className="relative aspect-[1080/764] overflow-hidden rounded-[1.5rem]">
               <Image
@@ -154,7 +160,7 @@ export function CatalogScreen() {
 
         {/* ——— Palette ——— */}
         <div className="mt-14" id="palette">
-          <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+          <div data-reveal="fade" className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
             <div>
               <p className="text-[0.78rem] uppercase tracking-[0.3em] text-gold-ink">
                 La palette
@@ -208,9 +214,11 @@ export function CatalogScreen() {
 
           <div className="mt-7 grid gap-6 lg:grid-cols-[minmax(0,1fr)_20rem] lg:items-start">
             <div className="grid grid-cols-4 gap-3 sm:grid-cols-6 sm:gap-4">
-              {shades.map((item) => (
+              {shades.map((item, index) => (
                 <div
                   key={item.id}
+                  data-reveal="up"
+                  style={{ "--reveal-delay": `${Math.min(index * 30, 240)}ms` } as CSSProperties}
                   className={`flex flex-col items-center gap-2 rounded-2xl border p-2.5 transition-colors ${
                     shade.id === item.id
                       ? "border-gold-400/60 bg-white/70"

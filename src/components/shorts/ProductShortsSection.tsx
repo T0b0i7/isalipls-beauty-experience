@@ -11,7 +11,7 @@ export function ProductShortsSection() {
         className="absolute -right-20 top-0 h-64 w-64 rounded-full bg-wine-600/35 blur-3xl"
       />
       <div className="shell relative">
-        <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+        <div data-reveal="fade" className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
           <div>
             <p className="text-[0.74rem] uppercase tracking-[0.16em] text-gold-300">
               Shorts produits
@@ -29,7 +29,7 @@ export function ProductShortsSection() {
           </span>
         </div>
 
-        <div className="mt-6">
+        <div data-reveal="up" className="mt-6">
           <ProductShorts />
         </div>
       </div>
